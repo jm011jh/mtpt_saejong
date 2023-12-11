@@ -136,7 +136,7 @@ showcase.addEventListener('load', function () {
 /*!******************************!*\
   !*** ./src/layout/layout.ts ***!
   \******************************/
-/*! exports provided: el_mp_floor, el_mp_minimap, el_mp_minimap_btnWrap, el_mp_minimap_user, el_mp_minimap_user_rotate, el_mp_loading, el_mp_welcome, el_mp_interface_inner */
+/*! exports provided: el_mp_floor, el_mp_minimap, el_mp_minimap_btnWrap, el_mp_minimap_user, el_mp_minimap_user_rotate, el_mp_loading, el_mp_welcome, el_mp_interface_inner, el_mp_video, el_mp_video_iframe */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -149,8 +149,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "el_mp_loading", function() { return el_mp_loading; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "el_mp_welcome", function() { return el_mp_welcome; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "el_mp_interface_inner", function() { return el_mp_interface_inner; });
-// top element for custom elements// custom elemnts for interface - minimap
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "el_mp_video", function() { return el_mp_video; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "el_mp_video_iframe", function() { return el_mp_video_iframe; });
+// top element for custom elements
 const el_mp_interface_inner = document.getElementById('mp_interface_inner');
+// custom elemnts for interface - minimap
 const el_mp_floor = document.getElementById('mp_floor');
 const el_mp_minimap = document.getElementById('mp_minimap');
 const el_mp_minimap_btnWrap = document.createElement('div');
@@ -178,6 +181,9 @@ const el_mp_welcome_imgArr = el_mp_welcome.querySelectorAll('.mp_welcome--cont-r
 el_mp_welcome_imgArr.forEach((img, i) => {
     img.src = `./assets/img/mp_welcome_img${i}.png`;
 });
+// custom element for interface = video
+const el_mp_video = document.getElementById('mp_video');
+const el_mp_video_iframe = el_mp_video.querySelector('iframe');
 
 
 
@@ -201,6 +207,10 @@ function loadingInit(sdk) {
             _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_loading"].classList.add('hide'); // 로딩화면 숨기기
             _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_welcome"].addEventListener('click', function () {
                 _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_welcome"].classList.add('hide');
+            });
+            _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_video"].querySelector('.mp_video--dim').addEventListener('click', function () {
+                _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_video"].classList.remove('show');
+                _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_video_iframe"].src = '';
             });
             console.log('세종대학교 박물관 가상전시관에 오신 것을 환영합니다.');
         }
@@ -411,15 +421,36 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _layout__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./layout */ "./src/layout/layout.ts");
 
 function tagInit(sdk) {
-    sdk.Asset.registerTexture('iconOff', '/assets/img/mp_tag_icon.png');
-    sdk.Asset.registerTexture('iconOn', '/assets/img/mp_tag_icon_hover.png');
+    const tagArr_fontId_tag = [];
+    const tagArr_fontId_video = [];
+    sdk.Asset.registerTexture('tagIcon', '/assets/img/mp_tag_icon.png');
+    sdk.Asset.registerTexture('tagIconHover', '/assets/img/mp_tag_icon_hover.png');
     sdk.Tag.data.subscribe({
-        onAdded(index, _item, _collection) {
-            if (_item.fontId != 'tag') {
-                console.log(_item);
+        onAdded(_index, item, _collection) {
+            if (item.fontId == 'tag') {
+                tagArr_fontId_tag.push(item);
+                sdk.Tag.editIcon(item.id, 'tagIcon');
             }
-            // sdk.Tag.editIcon(index, 'iconOff')
+            if (item.fontId == 'video') {
+                tagArr_fontId_video.push(item);
+                sdk.Tag.allowAction(item.id, {
+                    docking: false,
+                    opening: false,
+                    sharing: false,
+                    navigating: true,
+                });
+            }
         },
+        // onRemoved(index: any, item: any, collection: any) {
+        //     console.log('Tag removed from the collection', index, item, collection);
+        // },
+        // onUpdated(index: any, item: any, collection: any) {
+        //     console.log('Tag updated in place in the collection', index, item, collection);
+        // },
+        onCollectionUpdated(_collection) {
+            //  console.log('The collection was updated in place', _collection)
+            console.log(tagArr_fontId_video);
+        }
     });
     sdk.Tag.openTags.subscribe({
         prevState: {
@@ -430,12 +461,10 @@ function tagInit(sdk) {
         onChanged(newState) {
             if (newState.hovered !== this.prevState.hovered) {
                 if (newState.hovered) {
-                    console.log(newState.hovered, 'was hovered');
-                    sdk.Tag.editIcon(newState.hovered, 'iconOn');
+                    tagArr_fontId_tag.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tagIconHover') : '');
                 }
                 else {
-                    console.log(this.prevState.hovered, 'is no longer hovered');
-                    sdk.Tag.editIcon(this.prevState.hovered, 'iconOff');
+                    tagArr_fontId_tag.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tagIcon') : '');
                 }
             }
             if (newState.docked !== this.prevState.docked) {
@@ -452,7 +481,10 @@ function tagInit(sdk) {
             const [selected = null] = newState.selected; // destructure and coerce the first Set element to null
             if (selected !== this.prevState.selected) {
                 if (selected) {
-                    console.log(selected, 'was selected');
+                    if (tagArr_fontId_video.some(item => item.id == selected)) {
+                        _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_video"].classList.add('show');
+                        _layout__WEBPACK_IMPORTED_MODULE_0__["el_mp_video_iframe"].src = 'https://www.youtube.com/embed/_LDrTc7DOYU';
+                    }
                 }
                 else {
                     console.log(this.prevState.selected, 'was deselected');

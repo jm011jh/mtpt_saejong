@@ -485,14 +485,22 @@
  *:focus-visible{border: 0px solid #000 !important;outline: none;}
  .mp-nova-btn-dark.mp-nova-btn-tertiary{color: #000;}
  .tag-billboard-contents{background-color: #fff;color: #000;}
- .footer-ui,
- .tag-billboard-header .url-link-copy,
- .tag-billboard-header,
- #loading-gui,
- .viewmode-controls,
- .top-ui{display: none;}
- .annotation-preview-left:after{display: none;}
- .annotation-preview-right:before{display: none;}
+ 
+  .annotation-preview-left:after,
+  .annotation-preview-right:before,
+  .annotation-preview-down-left:after,
+  .annotation-preview-down-right:after,
+  .annotation-preview-down:after,
+  .annotation-preview-up-left:after,
+  .annotation-preview-up-right:after,
+  .annotation-preview-up:after,
+  .footer-ui,
+  .tag-billboard-header .url-link-copy,
+  .tag-billboard-header,
+  #loading-gui,
+  .viewmode-controls,
+  .top-ui{display: none;}
+
  .tag-billboard-contents, .tag-billboard-contents .tag-billboard-title, .tag-billboard-contents .tag-billboard-description{color: #000;}
  .annotation-preview .annotation-preview-contents{background-color: #fff;border-color: #fff;}
  

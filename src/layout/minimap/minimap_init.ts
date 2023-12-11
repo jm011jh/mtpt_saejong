@@ -53,11 +53,31 @@ export default function minimapInit(sdk : any){
         maxY = Math.max(maxX, y);
       }
     // 층별 버튼 생성 펑션
-    function makeFloorBtn(floorName : string, i : number){
-        let btn = document.createElement('BUTTON');
-        btn.classList.add("mp_floor-btn")
-        btn.innerHTML = floorName;
+    // var floorNow = 0;
+    function makeFloorBtn(floorName : string, i : number, floorLength : number){
+        let btn = document.createElement('button');
+        let span = document.createElement('span');
+        span.innerHTML = floorName;
+        btn.appendChild(span);
+        btn.classList.add("mp_floor--btn")
         btn.setAttribute('data-floor', 'floor' + i);
+
+        if(btn.getAttribute('data-floor') == ('floor1')){
+            btn.classList.add('active');
+        }else{
+            btn.classList.remove('active');
+        }
+        btn.addEventListener('click',function(){
+            sdk.Floor.moveTo(i);
+            btn.classList.remove('active');
+            if(i < floorLength - 1){
+                document.querySelector('button[data-floor="floor' + (i+1) + '"]').classList.add('active');
+            }else {
+                document.querySelector('button[data-floor="floor0"]').classList.add('active');
+            }
+
+            
+        })
         el_mp_floor.appendChild(btn);
     }
     // 층 바뀌면 요소들도 변하는 펑션
@@ -104,7 +124,7 @@ export default function minimapInit(sdk : any){
         const floorPointArr = <any>[]
         for(let i = 0; i < floorData.totalFloors; i++){
             floorPointArr.push([])
-            makeFloorBtn(floorData.floorNames[i], i)
+            makeFloorBtn(floorData.floorNames[i], i, floorData.totalFloors)
         }
         
         // 층별 데이터 받고 ~ 뷰포인트 받기

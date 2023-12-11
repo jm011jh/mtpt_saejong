@@ -1,27 +1,45 @@
-import { el_mp_minimap } from "./layout";
+import { el_mp_minimap, el_mp_video, el_mp_video_iframe } from "./layout";
 
 export default function tagInit(sdk: any) {
+
+    const tagArr_fontId_tag : any[] = []
+    const tagArr_fontId_video : any[] = []
     
-    sdk.Asset.registerTexture('iconOff', '/assets/img/mp_tag_icon.png');
-    sdk.Asset.registerTexture('iconOn', '/assets/img/mp_tag_icon_hover.png');
+    sdk.Asset.registerTexture('tagIcon', '/assets/img/mp_tag_icon.png');
+    sdk.Asset.registerTexture('tagIconHover', '/assets/img/mp_tag_icon_hover.png');
 
     sdk.Tag.data.subscribe({
-        onAdded(index: any, _item: any, _collection: any) {
-            if(_item.fontId != 'tag') {
-                console.log(_item)
+
+        onAdded(_index: any, item: any, _collection: any) {
+
+            if(item.fontId == 'tag') {
+                tagArr_fontId_tag.push(item)
+                sdk.Tag.editIcon(item.id, 'tagIcon')
+            } else if(item.fontId == 'video') {
+                tagArr_fontId_video.push(item)
+                sdk.Tag.allowAction(item.id,{
+                    docking:false,
+                    opening: false,
+                    sharing: false,
+                    navigating: true,
+                })
             }
-            // sdk.Tag.editIcon(index, 'iconOff')
+
         },
+
         // onRemoved(index: any, item: any, collection: any) {
         //     console.log('Tag removed from the collection', index, item, collection);
         // },
         // onUpdated(index: any, item: any, collection: any) {
         //     console.log('Tag updated in place in the collection', index, item, collection);
         // },
-        // onCollectionUpdated(collection: any) {
-        //     console.log('The full collection of Tags looks like', collection);
-        // }
+        onCollectionUpdated(_collection: any) {
+            //  console.log('The collection was updated in place', _collection)
+            console.log(tagArr_fontId_video)
+        }
+
     })
+
     sdk.Tag.openTags.subscribe({
         prevState: {
             hovered: null, // 태그 호버 여부
@@ -29,15 +47,15 @@ export default function tagInit(sdk: any) {
             selected: null, // 태그 클릭 후 포커싱 여부
         },
         onChanged(newState: any) {
+            
             if (newState.hovered !== this.prevState.hovered) {
                 if (newState.hovered) {
-                    console.log(newState.hovered, 'was hovered');
-                    sdk.Tag.editIcon(newState.hovered, 'iconOn')
+                    tagArr_fontId_tag.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tagIconHover') : '')
                 } else {
-                    console.log(this.prevState.hovered, 'is no longer hovered');
-                    sdk.Tag.editIcon(this.prevState.hovered, 'iconOff')
+                    tagArr_fontId_tag.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tagIcon') : '')
                 }
             }
+
             if (newState.docked !== this.prevState.docked) {
                 if (newState.docked) {
                     console.log(newState.docked, 'was docked');
@@ -52,7 +70,15 @@ export default function tagInit(sdk: any) {
             const [selected = null] = newState.selected; // destructure and coerce the first Set element to null
             if (selected !== this.prevState.selected) {
                 if (selected) {
-                    console.log(selected, 'was selected');
+                    console.log(selected, 'was selected')
+
+                    if(tagArr_fontId_video.some(item => item.id == selected)) {
+
+                        el_mp_video.classList.add('show')
+                        el_mp_video_iframe.src = 'https://www.youtube.com/embed/_LDrTc7DOYU'
+
+                    }
+                    
                 } else {
                     console.log(this.prevState.selected, 'was deselected');
                 }

@@ -1,5 +1,7 @@
-// top element for custom elements// custom elemnts for interface - minimap
+// top element for custom elements
 const el_mp_interface_inner = document.getElementById('mp_interface_inner') as HTMLDivElement;
+
+// custom elemnts for interface - minimap
 const el_mp_floor = document.getElementById('mp_floor') as HTMLDivElement;
 const el_mp_minimap = document.getElementById('mp_minimap') as HTMLDivElement;
 const el_mp_minimap_btnWrap = document.createElement('div') as HTMLDivElement;
@@ -33,4 +35,8 @@ const el_mp_welcome_imgArr = el_mp_welcome.querySelectorAll('.mp_welcome--cont-r
 el_mp_welcome_imgArr.forEach((img : HTMLImageElement, i : number) => {
     img.src = `./assets/img/mp_welcome_img${i}.png`;
 })
-export {el_mp_floor, el_mp_minimap, el_mp_minimap_btnWrap, el_mp_minimap_user, el_mp_minimap_user_rotate, el_mp_loading, el_mp_welcome, el_mp_interface_inner}
+
+// custom element for interface = video
+const el_mp_video = document.getElementById('mp_video') as HTMLDivElement;
+const el_mp_video_iframe = el_mp_video.querySelector('iframe') as HTMLIFrameElement;
+export {el_mp_floor, el_mp_minimap, el_mp_minimap_btnWrap, el_mp_minimap_user, el_mp_minimap_user_rotate, el_mp_loading, el_mp_welcome, el_mp_interface_inner, el_mp_video, el_mp_video_iframe}

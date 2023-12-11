@@ -1,4 +1,4 @@
-import { el_mp_loading, el_mp_welcome } from "./layout"
+import { el_mp_loading, el_mp_welcome, el_mp_video, el_mp_video_iframe } from "./layout"
 
 export default function loadingInit(sdk : any){
 
@@ -9,6 +9,10 @@ export default function loadingInit(sdk : any){
             el_mp_loading.classList.add('hide') // 로딩화면 숨기기
             el_mp_welcome.addEventListener('click', function(){ // 클릭하면 웰컴화면 숨기기
                 el_mp_welcome.classList.add('hide')
+            })
+            el_mp_video.querySelector('.mp_video--dim').addEventListener('click', function(){ // 클릭하면 비디오 화면 숨기기
+                el_mp_video.classList.remove('show')
+                el_mp_video_iframe.src = ''
             })
 
             console.log('세종대학교 박물관 가상전시관에 오신 것을 환영합니다.')

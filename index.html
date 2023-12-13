@@ -15,6 +15,11 @@
             allow="xr-spatial-tracking"
             allowfullscreen>
     </iframe>
+    <div id="mp_interface_floorplan">
+      <div class="mp_interface_floorplan--item"><img src="/assets/img/floorplan_floor0.png" alt=""></div>
+      <div class="mp_interface_floorplan--item"><img src="/assets/img/floorplan_floor0.png" alt=""></div>
+      <div class="mp_interface_floorplan--item"><img src="/assets/img/floorplan_floor0.png" alt=""></div>
+    </div>
     <div id="mp_interface_link">
       <a href="/">
         <svg width="36" height="42" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -41,22 +46,25 @@
         <!-- 층 이동 구현을 위한 요소 -->
       </div>
       <div id="mp_interface_minimap_menu">
-      <div id="mp_interface_minimap_humanview" class="mp_interface_minimap_menu--btn active">
+      <div id="mp_interface_minimap_viewinside" class="mp_interface_minimap_menu--btn active">
         <svg width="23" height="31" viewBox="0 0 23 31" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path class="svg--stroke" d="M3.49149 18C2.59701 17.1056 2.82482 15.6667 3.49149 14C3.49149 13.8333 4.57732 11.414 5.99149 9.99989C7.49149 8.5 8.49149 8.5 10.4915 8.5H10.4925C12.0735 8.5 13.992 8.5 14.9915 8.99989C15.9912 9.49989 16.4915 11.9999 16.9915 12.9999C17.3915 13.7999 19.1582 15.3332 19.9915 15.9999C20.6582 16.4999 21.6915 17.7999 20.4915 18.9999C19.2915 20.1999 17.3248 19.4999 16.4915 18.9999L14.9915 17.9999C14.9915 17.9999 16.6581 21.1666 16.9915 22.4999V26.4999C16.9915 27.4999 16.4915 29.9999 13.9918 29.9999C11.4921 29.9999 11.9912 28 11.9912 23.9999C11.9912 21.4999 10.9912 19.5 10.9912 21C10.9912 22.2 9.82445 23.3332 9.49121 23.9999C8.99111 24.6666 7.59133 26.4 5.99149 28C3.99169 30 2.49169 29.9999 1.49169 28.9999C0.491689 27.9999 1.20088 26.7906 1.99138 26L1.99299 25.9984C2.99282 24.9984 4.49256 23.4984 6.49169 20.5C7.1193 19.5587 7.82482 16 7.99149 14C7.65815 15 7.05756 16.3687 6.49169 17.5C5.99149 18.5 4.49149 18.9999 3.49149 18Z" stroke="black" stroke-width="2" stroke-linejoin="round"/>
           <circle class="svg--stroke" cx="13.9912" cy="4" r="3" stroke="black" stroke-width="2"/>
         </svg>          
       </div>
-      <div id="mp_interface_minimap_dollview" class="mp_interface_minimap_menu--btn">
+      <div id="mp_interface_minimap_viewdollhouse" class="mp_interface_minimap_menu--btn">
         <svg width="30" height="31" viewBox="0 0 30 31" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path class="svg--stroke" d="M1 8.5V22.5L20 29M1 8.5L20 15.5M1 8.5L10 2L29 9M20 29V15.5M20 29L29 22.5V9M20 15.5L29 9" stroke="#010101" stroke-width="2"/>
           <path class="svg--fill" d="M9.41898 16C7.80687 16 6.5 16.8879 6.5 18.5V25.4385L13.5 27.8332V20.4721C13.5 17.9751 11.8966 16 9.41898 16Z" fill="black"/>
         </svg>          
       </div>
-      <div id="mp_interface_minimap_topview" class="mp_interface_minimap_menu--btn">
-        <svg width="29" height="24" viewBox="0 0 29 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path class="svg--stroke" d="M1.00879 1H28.0088V23H1.00879V1Z" stroke="black" stroke-width="2"/>
-        </svg>          
+      <div id="mp_interface_minimap_viewfloorplan" class="mp_interface_minimap_menu--btn">     
+        <svg width="34" height="34" viewBox="0 0 31 31" stroke-width="1.8" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+          <g fill="none">
+            <polygon class="svg--stroke" points="5 7 26 7 26 24 5 24" stroke="#000"></polygon>
+            <polyline class="svg--stroke" points="17 23.5 17 17 21.5 17" stroke="#000"></polyline>
+            <path class="svg--stroke" d="M17,12 L17,7.5" stroke="#000"></path></g>
+        </svg>
       </div>
       <div id="mp_interface_minimap_floor" class="mp_interface_minimap_menu--btn">
         <svg width="28" height="23" viewBox="0 0 28 23" fill="none" xmlns="http://www.w3.org/2000/svg">

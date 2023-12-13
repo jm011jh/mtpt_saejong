@@ -1,5 +1,6 @@
 
 import loadingInit from "./layout/loading_init";
+import minimapChangeviewInit from "./layout/minimap/minimap_changeview_init";
 import minimapInit from "./layout/minimap/minimap_init";
 import tagInit from "./layout/tag_init";
 const showcase = document.getElementById('showcase') as HTMLIFrameElement;
@@ -23,6 +24,7 @@ showcase.addEventListener('load', async function() {
 
     loadingInit(sdk);
     minimapInit(sdk);
+    minimapChangeviewInit(sdk);
     tagInit(sdk);
     
   }

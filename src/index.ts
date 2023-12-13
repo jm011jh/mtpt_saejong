@@ -1,11 +1,13 @@
 
 import loadingInit from "./layout/loading_init";
-import minimapChangeviewInit from "./layout/minimap/minimap_changeview_init";
 import minimapInit from "./layout/minimap/minimap_init";
 import tagInit from "./layout/tag_init";
+import floorplanInit from "./layout/floorplan/floorplan_init";
 const showcase = document.getElementById('showcase') as HTMLIFrameElement;
-const showcaseWindow = showcase.contentWindow;
+const spaceId = 'L2nh435osXk';
 const key = '3czbds4c78gw6pyiwkid02s2c';//세종대
+showcase.src = `bundle/showcase.html?m=${spaceId}&play=1&qs=1&log=0&applicationKey=${key}`;
+const showcaseWindow = showcase.contentWindow;
 
 // declare this file is a module
 export {};
@@ -16,7 +18,6 @@ declare global {
     MP_SDK: any;
   }
 }
-
 showcase.addEventListener('load', async function() {
   let sdk;
   try {
@@ -24,9 +25,8 @@ showcase.addEventListener('load', async function() {
 
     loadingInit(sdk);
     minimapInit(sdk);
-    minimapChangeviewInit(sdk);
     tagInit(sdk);
-    
+    floorplanInit(sdk);
   }
   catch(e) {
     console.error(e);

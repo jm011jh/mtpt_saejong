@@ -20,6 +20,8 @@ el_mp_interface_minimap_box_user_rotate.appendChild(userFov)
 el_mp_interface_minimap_box_user.appendChild(el_mp_interface_minimap_box_user_rotate)
 el_mp_interface_minimap_box_btnWrap.appendChild(el_mp_interface_minimap_box_user);
 
+const el_mp_interface_minimap_menu = document.getElementById('mp_interface_minimap_menu') as HTMLDivElement;
+
 // custom elemnts for interface - loading
 const el_mp_interface_loading = document.getElementById('mp_interface_loading') as HTMLDivElement;
     el_mp_interface_loading.style.backgroundImage = `url(./assets/img/loading.jpg)`;
@@ -52,7 +54,8 @@ export {
     el_mp_interface_minimap_box_user_rotate, 
     el_mp_interface_loading, 
     el_mp_interface_welcome, 
-    el_mp_interface_minimap_inner, 
+    el_mp_interface_minimap_inner,
+    el_mp_interface_minimap_menu,
     el_mp_interface_video, 
     el_mp_interface_video_iframe, 
     el_mp_interface_floor_wrap, 

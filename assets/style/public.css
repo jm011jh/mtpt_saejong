@@ -108,7 +108,8 @@
 #mp_interface_minimap_box .mp_interface_minimap_box--userFovRotate img{display: block;width: 70px;height: 70px;position: absolute;top: 50%;left: 50%;transform: translate(-50%,-100%);}
 #mp_interface_minimap_box_btnWrap{position: absolute;z-index: 2;width: 100%;height: 100%;top: 50%;left: 50%;transform: translate(-50%,-50%);}
 
-#mp_interface_minimap_menu{display: flex;width: 100%;background-color: rgba(255,255,255,0.7);}
+#mp_interface_minimap_menu{display: flex;width: 100%;background-color: rgba(255,255,255,0.7);overflow: hidden;transition-duration: 0.1s;}
+#mp_interface_minimap_menu.close{width: 0;}
 .mp_interface_minimap_menu--btn{width: 25%;display: flex;align-items: center;justify-content: center;position: relative;height: 40px;cursor: pointer;}
 .mp_interface_minimap_menu--btn.active{background-color: #000;}
 .mp_interface_minimap_menu--btn.active svg .svg--stroke{stroke: #fff !important;}
@@ -170,4 +171,3 @@
 #mp_interface_floor[data-floor="floor2"] button[data-floor="floor2"]{background-color: #000;border-color: var(--gray04);pointer-events: none;cursor: default;}
 
 /* interface -floorplan */
-#mp_interface_floorplan{width: 100%;height: 100%;position: fixed;top: 0;left: 0;pointer-events: none;}

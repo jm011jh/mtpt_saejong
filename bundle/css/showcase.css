@@ -488,6 +488,8 @@
  
   .bottom-ui .floor-selector,
   .bottom-ui .measure-mode-button,
+  .annotation-preview:after,
+  .annotation-preview:before,
   .annotation-preview-left:after,
   .annotation-preview-right:before,
   .annotation-preview-down-left:after,

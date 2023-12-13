@@ -1,5 +1,5 @@
 import { scaleToContainer } from "./util";
-import {el_mp_interface_minimap_floor, el_mp_interface_minimap_box, el_mp_interface_minimap_box_btnWrap, el_mp_interface_minimap_box_user, el_mp_interface_minimap_box_user_rotate, el_mp_interface_floor_wrap, el_mp_interface_floor} from '../layout'
+import {el_mp_interface_minimap_floor, el_mp_interface_minimap_box, el_mp_interface_minimap_box_btnWrap, el_mp_interface_minimap_box_user, el_mp_interface_minimap_box_user_rotate, el_mp_interface_floor_wrap, } from '../layout'
 export default function minimapInit(sdk : any){
     var minX : number, minY : number, maxX : number, maxY : number;
 
@@ -11,21 +11,13 @@ export default function minimapInit(sdk : any){
     }
     //변하면 어떻게 할지 정의
     Object.defineProperties(settings,{
-        'floor':{
-            get: function(){
-                return this._floor;
-            },
-            set: function(floor : any){
-                this._floor = floor;
-                changeFloor(floor)
-            }
-        },
         'newUuid':{
             get: function(){
                 return this._newUuid;
             },
             set: function(newUuid : any){
                 this._newUuid = newUuid;
+                console.log(newUuid)
 
                 const btn = document.getElementById('p' + newUuid);
 
@@ -52,8 +44,7 @@ export default function minimapInit(sdk : any){
         minY = Math.min(minY, y);
         maxY = Math.max(maxX, y);
       }
-    // 층별 버튼 생성 펑션
-    // var floorNow = 0;
+    // 층별 버튼 만들기
     function makeFloorBtn(floorName : string, i : number, floorLength : number){
         let btn = document.createElement('button');
         let span = document.createElement('span');
@@ -78,6 +69,7 @@ export default function minimapInit(sdk : any){
         })
         el_mp_interface_minimap_floor.appendChild(btn);
     }
+    // 층별 버튼 만들기 (위에 덮어씌울 버튼)
     function makeFloorBtnOnTop (floorName : string, i : number, floorLength : number){
         let btn = document.createElement('button');
         let txt_floorCount = document.createElement('span');
@@ -93,21 +85,6 @@ export default function minimapInit(sdk : any){
             sdk.Floor.moveTo(i);
         })
         el_mp_interface_floor_wrap.appendChild(btn);
-    }
-    // 층 바뀌면 요소들도 변하는 펑션
-    function changeFloor(floor:number){
-        el_mp_interface_floor.setAttribute('data-floor', 'floor' + floor);
-
-        el_mp_interface_minimap_box.querySelectorAll('button.sweep').forEach((el : any) => {
-            el.classList.remove('active');
-        })
-        el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor').forEach((el : any) => {
-            el.classList.remove('active');
-        })
-        el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor')[floor].classList.add('active');
-        el_mp_interface_minimap_box.querySelectorAll(`button.sweep[floor="${floor}"]`).forEach((el : any) => {
-            el.classList.add('active');
-        })
     }
 
     //뷰포인트 따라 버튼들 만들고 이벤트 달기

@@ -1,4 +1,4 @@
-import { el_mp_interface_minimap_inner, el_mp_interface_video, el_mp_interface_video_iframe } from "./layout";
+import { el_mp_interface_minimap_inner, el_mp_interface_video, el_mp_interface_video_iframe, el_mp_interface_minimap_menu } from "./layout";
 
 export default function tagInit(sdk: any) {
 
@@ -16,6 +16,7 @@ export default function tagInit(sdk: any) {
                 tagArr_fontId_tag.push(item)
                 sdk.Tag.editIcon(item.id, 'tagIcon')
             } else if(item.fontId == 'video') {
+                console.log(item)
                 tagArr_fontId_video.push(item)
                 sdk.Tag.allowAction(item.id,{
                     docking:false,
@@ -60,9 +61,11 @@ export default function tagInit(sdk: any) {
                 if (newState.docked) {
                     console.log(newState.docked, 'was docked');
                     el_mp_interface_minimap_inner.classList.add('close')
+                    el_mp_interface_minimap_menu.classList.add('close')
                 } else {
                     console.log(this.prevState.docked, 'was undocked');
                     el_mp_interface_minimap_inner.classList.remove('close')
+                    el_mp_interface_minimap_menu.classList.remove('close')
                 }
             }
 

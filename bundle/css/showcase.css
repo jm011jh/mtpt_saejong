@@ -486,6 +486,8 @@
  .mp-nova-btn-dark.mp-nova-btn-tertiary{color: #000;}
  .tag-billboard-contents{background-color: #fff;color: #000;}
  
+  .bottom-ui .floor-selector,
+  .bottom-ui .measure-mode-button,
   .annotation-preview-left:after,
   .annotation-preview-right:before,
   .annotation-preview-down-left:after,

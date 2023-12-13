@@ -1,5 +1,5 @@
 import { scaleToContainer } from "./util";
-import {el_mp_floor, el_mp_minimap, el_mp_minimap_btnWrap, el_mp_minimap_user, el_mp_minimap_user_rotate} from '../layout'
+import {el_mp_interface_minimap_floor, el_mp_interface_minimap_box, el_mp_interface_minimap_box_btnWrap, el_mp_interface_minimap_box_user, el_mp_interface_minimap_box_user_rotate, el_mp_interface_floor_wrap, el_mp_interface_floor} from '../layout'
 export default function minimapInit(sdk : any){
     var minX : number, minY : number, maxX : number, maxY : number;
 
@@ -30,15 +30,15 @@ export default function minimapInit(sdk : any){
                 const btn = document.getElementById('p' + newUuid);
 
                 if (btn) {
-                    el_mp_minimap.querySelectorAll('.sweep').forEach((el : any) => {
+                    el_mp_interface_minimap_box.querySelectorAll('.sweep').forEach((el : any) => {
                         el.classList.remove('on');
                     })
                     btn.classList.add('on');
                     let btnLeft = btn.style.left;
                     let btnTop = btn.style.top;
                     setTimeout(() => {
-                        el_mp_minimap_user.style.left = btnLeft;
-                        el_mp_minimap_user.style.top = btnTop;
+                        el_mp_interface_minimap_box_user.style.left = btnLeft;
+                        el_mp_interface_minimap_box_user.style.top = btnTop;
                     })
                 }
             }
@@ -59,7 +59,7 @@ export default function minimapInit(sdk : any){
         let span = document.createElement('span');
         span.innerHTML = floorName;
         btn.appendChild(span);
-        btn.classList.add("mp_floor--btn")
+        btn.classList.add("mp_interface_minimap_floor--btn")
         btn.setAttribute('data-floor', 'floor' + i);
 
         if(btn.getAttribute('data-floor') == ('floor1')){
@@ -75,22 +75,37 @@ export default function minimapInit(sdk : any){
             }else {
                 document.querySelector('button[data-floor="floor0"]').classList.add('active');
             }
-
-            
         })
-        el_mp_floor.appendChild(btn);
+        el_mp_interface_minimap_floor.appendChild(btn);
+    }
+    function makeFloorBtnOnTop (floorName : string, i : number, floorLength : number){
+        let btn = document.createElement('button');
+        let txt_floorCount = document.createElement('span');
+        let txt_floorName = document.createElement('span');
+        txt_floorCount.innerHTML = `${i+2}F`;
+        txt_floorCount.classList.add('mp_interface_floor_wrap--btn-count');
+        txt_floorName.classList.add('mp_interface_floor_wrap--btn-name');
+        txt_floorName.innerHTML = floorName.substring(3);
+        btn.appendChild(txt_floorCount);
+        btn.appendChild(txt_floorName);
+        btn.setAttribute('data-floor', 'floor' + i);
+        btn.addEventListener('click',function(){
+            sdk.Floor.moveTo(i);
+        })
+        el_mp_interface_floor_wrap.appendChild(btn);
     }
     // 층 바뀌면 요소들도 변하는 펑션
     function changeFloor(floor:number){
+        el_mp_interface_floor.setAttribute('data-floor', 'floor' + floor);
 
-        el_mp_minimap.querySelectorAll('button.sweep').forEach((el : any) => {
+        el_mp_interface_minimap_box.querySelectorAll('button.sweep').forEach((el : any) => {
             el.classList.remove('active');
         })
-        el_mp_minimap.querySelectorAll('.mp_minimap--floor').forEach((el : any) => {
+        el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor').forEach((el : any) => {
             el.classList.remove('active');
         })
-        el_mp_minimap.querySelectorAll('.mp_minimap--floor')[floor].classList.add('active');
-        el_mp_minimap.querySelectorAll(`button.sweep[floor="${floor}"]`).forEach((el : any) => {
+        el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor')[floor].classList.add('active');
+        el_mp_interface_minimap_box.querySelectorAll(`button.sweep[floor="${floor}"]`).forEach((el : any) => {
             el.classList.add('active');
         })
     }
@@ -110,7 +125,7 @@ export default function minimapInit(sdk : any){
             btn.style.left = x + '%';
             btn.style.top = z + '%';
             btn.setAttribute('class', cList);
-            el_mp_minimap_btnWrap.appendChild(btn);
+            el_mp_interface_minimap_box_btnWrap.appendChild(btn);
             btn.addEventListener('click', function(e){
                 sdk.Sweep.moveTo(p.pid);
             });
@@ -125,6 +140,7 @@ export default function minimapInit(sdk : any){
         for(let i = 0; i < floorData.totalFloors; i++){
             floorPointArr.push([])
             makeFloorBtn(floorData.floorNames[i], i, floorData.totalFloors)
+            makeFloorBtnOnTop(floorData.floorNames[i], i, floorData.totalFloors)
         }
         
         // 층별 데이터 받고 ~ 뷰포인트 받기
@@ -161,9 +177,9 @@ export default function minimapInit(sdk : any){
             // 층별 이미지 생성
             floorPointArr.forEach((floor : any, i : any) => {
                 let minimapDiv = document.createElement('DIV');
-                minimapDiv.classList.add('mp_minimap--floor');
+                minimapDiv.classList.add('mp_interface_minimap_box--floor');
                 minimapDiv.style.backgroundImage = `url(./assets/img/floor${Number(i + 1)}.png)`;
-                el_mp_minimap.appendChild(minimapDiv);
+                el_mp_interface_minimap_box.appendChild(minimapDiv);
             })
             // 위치 이동 감지... 뷰포인트 버튼을 생성하고 나서 실행해야해서 이 곳에 위치했습니다.
             let thisFloor = 0; //최초 층 값 0 설정
@@ -188,6 +204,6 @@ export default function minimapInit(sdk : any){
     // 카메라 감지
     sdk.on(sdk.Camera.Event.MOVE, ( camera : any ) => {
         // cameraY 좌표값 소수점 버리기
-        el_mp_minimap_user_rotate.style.transform = `rotate(${0 - Math.floor(camera.rotation.y)}deg)`;
+        el_mp_interface_minimap_box_user_rotate.style.transform = `rotate(${0 - Math.floor(camera.rotation.y)}deg)`;
     })
 }

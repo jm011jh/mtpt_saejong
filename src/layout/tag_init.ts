@@ -1,4 +1,4 @@
-import { el_mp_minimap, el_mp_video, el_mp_video_iframe } from "./layout";
+import { el_mp_interface_minimap_inner, el_mp_interface_video, el_mp_interface_video_iframe } from "./layout";
 
 export default function tagInit(sdk: any) {
 
@@ -59,10 +59,10 @@ export default function tagInit(sdk: any) {
             if (newState.docked !== this.prevState.docked) {
                 if (newState.docked) {
                     console.log(newState.docked, 'was docked');
-                    el_mp_minimap.classList.add('close')
+                    el_mp_interface_minimap_inner.classList.add('close')
                 } else {
                     console.log(this.prevState.docked, 'was undocked');
-                    el_mp_minimap.classList.remove('close')
+                    el_mp_interface_minimap_inner.classList.remove('close')
                 }
             }
 
@@ -74,8 +74,8 @@ export default function tagInit(sdk: any) {
 
                     if(tagArr_fontId_video.some(item => item.id == selected)) {
 
-                        el_mp_video.classList.add('show')
-                        el_mp_video_iframe.src = 'https://www.youtube.com/embed/_LDrTc7DOYU'
+                        el_mp_interface_video.classList.add('show')
+                        el_mp_interface_video_iframe.src = 'https://www.youtube.com/embed/_LDrTc7DOYU'
 
                     }
                     

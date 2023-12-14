@@ -62,17 +62,28 @@ export default async function floorplanInit(sdk: any) {
   })
   // 층 바뀌면 요소들도 변하는 펑션
   function changeFloor(floor:number){
+    console.log(floor)
+    if(floor > 2) {floor = 2}
+    if(floor < 0) {floor = 0}
     if(typeof floor !== 'number') return;
       el_mp_interface_floor.setAttribute('data-floor', 'floor' + floor);
       el_mp_interface_minimap_box.querySelectorAll('button.sweep').forEach((el : any) => {
+        if(el){
           el.classList.remove('active');
+        }
       })
       el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor').forEach((el : any) => {
+        if(el){
           el.classList.remove('active');
+        }
       })
-      el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor')[floor].classList.add('active');
+      if(el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor')[floor]){
+        el_mp_interface_minimap_box.querySelectorAll('.mp_interface_minimap_box--floor')[floor].classList.add('active');
+      }
       el_mp_interface_minimap_box.querySelectorAll(`button.sweep[floor="${floor}"]`).forEach((el : any) => {
+        if(el){
           el.classList.add('active');
+        }
       })
   }
   // 층 변경 감지

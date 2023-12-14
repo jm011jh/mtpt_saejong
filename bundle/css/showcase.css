@@ -407,6 +407,12 @@
  
  /* custom */
  :root{
+  --gray02 : #ccc;
+  --gray04 : #666;
+  --black02 : #151515;
+  --cr-black--: #000;
+  --cr-white--: #fff;
+  
    --cr-black--: #000;
    --cr-white--: #fff;
  
@@ -485,7 +491,11 @@
  *:focus-visible{border: 0px solid #000 !important;outline: none;}
  .mp-nova-btn-dark.mp-nova-btn-tertiary{color: #000;}
  .tag-billboard-contents{background-color: #fff;color: #000;}
+ .mp-nova-btn-tertiary:hover:not(.mp-nova-btn-disabled), .mp-nova-btn-tertiary:hover:not(:disabled), .mp-nova-btn-tertiary:hover:not([disabled]) {color: unset !important;}
  
+  .collapsible-list-items .mp-nova-btn:nth-child(5),
+  .collapsible-list-items .mp-nova-btn:nth-child(6),
+  .collapsible-list-items .mp-nova-btn:nth-child(7),
   .bottom-ui .floor-selector,
   .bottom-ui .measure-mode-button,
   .annotation-preview:after,
@@ -517,10 +527,11 @@
  .tag-media{pointer-events: none;}
  .tag-billboard-contents .tag-media{padding-bottom: 12px;border: solid #000;border-width:0 0 1px 0;margin-bottom: 12px;}
  .tag-billboard-contents .tag-media{pointer-events: none;order: 0;}
- .tag-billboard-contents .tag-billboard-title{pointer-events: none;order: 1;}
- .tag-billboard-contents .tag-billboard-description .text-box-text{display:flex;margin-top: 12px;}
+ .tag-billboard-contents .tag-billboard-title{pointer-events: none;order: 1;line-height: 1;font-size: 24px;font-weight: 700;word-break: keep-all;}
+ .tag-billboard-contents .tag-billboard-description .text-box-text{display:flex;margin-top: 12px;font-size: 14px;color: var(--gray04);letter-spacing: -0.01em;word-break: keep-all;}
  
  .annotation-preview .annotation-preview-contents{}
+ .annotation-preview .annotation-preview-contents{border-radius: 12px;}
  .annotation-read-more{order: 4;display: flex;align-items: center;justify-content: flex-start;}
  .text-box-text:not(.editing) .link-annotation{text-decoration: none;}
  .text-box-text:not(.editing) .link-annotation:hover{color: inherit;}
@@ -528,3 +539,30 @@
  .annotation-preview .annotation-preview-contents .link-more:after{content: '+';display: block;margin-left: 0.5em;}
 
  .text-box-text:not(.editing) .link-annotation.link-url{background-color: #000;color: #fff;font-size: 14px;text-align: center;font-weight: 600;text-decoration: none;display: flex;align-items: center;justify-content: center;border-radius: 12px;padding: 10px 16px;line-height: 1;margin-top: 12px;}
+
+ .modal-background{display: flex;align-items: center;}
+ .share-modal{width: calc(100% - 32px);max-width: 480px;}
+ /* 메타태그 사이드 팝업 */
+ .panels .close-button .icon-close{display: block;width: 12px;height: 12px;position: relative;}
+ .panels .close-button .icon-close::before{content: '';position: absolute;display: block;width: 16px;height: 2px;background-color: #000;top: 50%;left: 50%;transform: translate(-50%,-50%) rotate(45deg);}
+ .panels .close-button .icon-close::after{content: '';position: absolute;display: block;width: 16px;height: 2px;background-color: #000;top: 50%;left: 50%;transform: translate(-50%,-50%) rotate(-45deg);}
+ .overlay-info{background-color: rgba(255,255,255,0.5);}
+ .close-button{position: static;}
+ .list-nav .list-nav-label{color: var(--black02);font-size: 12px;font-weight: 600;}
+ .list-nav .nova-icon{color: #000;}
+ .tags-panel .tag-view-panel-header{padding: 0 38px;}
+ .mp-nova-btn-icon.mp-nova-btn-large{padding: 12px;width: 28px;height: 48px;}
+ .social-icons .mp-nova-btn-icon.mp-nova-btn-large{width: 48px;}
+ .share-modal .modal-body{margin: 20px 0 0 0 ;padding: 0;overflow: hidden;}
+ .share-modal .social-icons{margin-bottom: 20px;}
+ .tags-panel .tag-view-panel-title{font-size: 24px;font-weight: 700;color: #000;}
+ .tags-panel .tag-view-panel .text-box-text{font-size: 14px;font-weight: 400;color: var(--gray04);line-height: 1.4;letter-spacing: -0.01em;word-break: keep-all;}
+ .mp-nova-btn-tertiary{font-weight: 600; color: var(--black02);}
+ .attachment.attachment-upload{border: 0px solid #000 !important;}
+ @media all and (max-width:769px) {
+  .tags-panel .tag-view-panel-header{padding-top: 20px;}
+ }
+
+
+ @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+ body *{font-family: 'Pretendard' !important;}

@@ -27,6 +27,11 @@ showcase.addEventListener('load', async function() {
     minimapInit(sdk);
     tagInit(sdk);
     floorplanInit(sdk);
+
+    const iframeDocument = showcase.contentDocument || showcase.contentWindow.document;
+    const iframeBody = iframeDocument.querySelector('body') as HTMLBodyElement;
+    console.log(iframeBody)
+    showcase.contentWindow.postMessage('hello from parent','*')
   }
   catch(e) {
     console.error(e);

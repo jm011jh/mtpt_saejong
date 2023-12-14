@@ -1,6 +1,6 @@
-import { el_mp_interface_minimap, el_mp_interface_minimap_inner, el_mp_interface_video, el_mp_interface_video_iframe, el_mp_interface_minimap_menu } from "./layout";
+import { el_mp_interface_minimap, el_mp_interface_minimap_inner, el_mp_interface_video, el_mp_interface_video_iframe, el_mp_interface_minimap_menu, el_mp_interface_floor } from "./layout";
 
-export default function tagInit(sdk: any) {
+export default async function tagInit(sdk: any) {
 
     const tagArr_fontId_tag : any[] = []
     const tagArr_fontId_video : any[] = []
@@ -22,14 +22,12 @@ export default function tagInit(sdk: any) {
     sdk.Asset.registerTexture('tag_icon_right', '/assets/img/mp_tag_icon_right.png');
     sdk.Asset.registerTexture('tag_icon_right_hover', '/assets/img/mp_tag_icon_right_hover.png');
 
-    sdk.Tag.data.subscribe({
+    await sdk.Tag.data.subscribe({
 
-        onAdded(_index: any, item: any, _collection: any) {
-            console.log(item.description)
-            sdk.Tag.editBillboard(item.id,{
-                // description: item.description,
-                description: item.description,
-            })
+        async onAdded(_index: any, item: any, _collection: any) {
+            // sdk.Tag.editBillboard(item.id,{
+            //     description: item.description,
+            // })
             sdk.Tag.editStem(item.id, {stemVisible: false});
             if(item.fontId === 'tag') {
                 sdk.Tag.editIcon(item.id, 'tag_icon_tag')
@@ -50,6 +48,7 @@ export default function tagInit(sdk: any) {
                     navigating: false,
                 })
             } else if (item.fontId === 'link') {
+                console.log(item)
                 sdk.Tag.editIcon(item.id, 'tag_icon_link')
                 tagArr_fontId_link.push(item)
                 sdk.Tag.allowAction(item.id,{
@@ -126,10 +125,12 @@ export default function tagInit(sdk: any) {
                     el_mp_interface_minimap.classList.add('close')
                     el_mp_interface_minimap_inner.classList.add('close')
                     el_mp_interface_minimap_menu.classList.add('close')
+                    el_mp_interface_floor.classList.add('close')
                 } else {
                     el_mp_interface_minimap.classList.remove('close')
                     el_mp_interface_minimap_inner.classList.remove('close')
                     el_mp_interface_minimap_menu.classList.remove('close')
+                    el_mp_interface_floor.classList.remove('close')
                 }
             }
 

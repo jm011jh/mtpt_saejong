@@ -92,6 +92,7 @@
 #mp_interface_link a:hover svg .svg--fill{fill:#000 !important;}
 /* interface - minimap */
 #mp_interface_minimap{width: 100%;max-width: 356px;position: fixed;bottom: 30px;left: 30px;border-radius: 12px;overflow: hidden;}
+#mp_interface_minimap.close{pointer-events: none;}
 #mp_interface_minimap_inner{position: relative;transition-duration: 0.1s;width: 100%;padding-top: 56.25%;background-color: rgba(255,255,255,0.6);}
 #mp_interface_minimap_inner.close {width:0px;height:0px;}
 #mp_interface_minimap_box{width: 100%;position: absolute;overflow: hidden;height: 100%;top: 0;left: 0;}
@@ -111,11 +112,25 @@
 #mp_interface_minimap_menu{display: flex;width: 100%;background-color: rgba(255,255,255,0.7);overflow: hidden;transition-duration: 0.1s;}
 #mp_interface_minimap_menu.close{width: 0;}
 .mp_interface_minimap_menu--btn{width: 25%;display: flex;align-items: center;justify-content: center;position: relative;height: 40px;cursor: pointer;}
+.mp_interface_minimap_menu--btn:not(.active):hover{background-color: var(--gray04);}
+.mp_interface_minimap_menu--btn:not(.active):hover svg .svg--stroke{stroke: #fff !important;}
+.mp_interface_minimap_menu--btn:not(.active):hover svg .svg--fill{fill:#fff !important;}
 .mp_interface_minimap_menu--btn.active{background-color: #000;}
 .mp_interface_minimap_menu--btn.active svg .svg--stroke{stroke: #fff !important;}
 .mp_interface_minimap_menu--btn.active svg .svg--fill{fill:#fff !important;}
 .mp_interface_minimap_floor--btn{height: 20px;background-color: rgba(0,0,0,0);display: none;align-items: center;justify-content: center;opacity: 0;position: absolute;width: 100%;height: 100%;cursor: pointer;}
 .mp_interface_minimap_floor--btn.active{display: flex;}
+@media all and (max-width:769px) {
+    #mp_interface_minimap{max-width: 200px;}
+    .mp_interface_minimap_menu--btn{padding:5px 10px;height: 30px;}
+    .mp_interface_minimap_menu--btn svg{width: 100%;height: 100%;object-fit: contain;}
+    #mp_interface_minimap_floor svg{transform: scale(0.8);}
+
+    #mp_interface_minimap_box .mp_interface_minimap_box--userFov{position: absolute;width: 15px;height: 15px;}
+    #mp_interface_minimap_box .mp_interface_minimap_box--userFovRotate{position: absolute;width: 10px;height: 10px;}
+    #mp_interface_minimap_box .mp_interface_minimap_box--userFovRotate:after{position: absolute;width: 100%;height: 100%;}
+    #mp_interface_minimap_box .mp_interface_minimap_box--userFovRotate img{display: block;width: 40px;height: 40px;}
+}
 
 /* interface - loading */
 #mp_interface_loading{position: fixed;top: 0;left: 0;width: 100%;height: 100%;background-size: cover;background-position: center center;background-repeat: no-repeat;z-index: 99;display: flex;align-items: center;justify-content: center;padding: 0 40px;}
@@ -162,7 +177,7 @@
 /* interface -floor */
 #mp_interface_floor{position: fixed;top: 30px;right: 30px;}
 #mp_interface_floor_wrap{display: flex;align-items: center;justify-content: center;gap: 16px;}
-#mp_interface_floor button{width: 80px;height: 80px;display: flex;align-items: center;justify-content: flex-start;background-color: rgba(0,0,0,0.2);border: 1px solid var(--gray02);color: #fff;border-radius: 8px;flex-direction: column;font-size: 14px;word-break: keep-all;padding: 10px 5px;gap: 3px;cursor: pointer;}
+#mp_interface_floor button{width: 80px;height: 80px;display: flex;align-items: center;justify-content: flex-start;background-color: #66666680;border: 1px solid var(--gray02);color: #fff;border-radius: 8px;flex-direction: column;font-size: 14px;word-break: keep-all;padding: 10px 5px;gap: 3px;cursor: pointer;}
 .mp_interface_floor_wrap--btn-count{font-size: 24px;font-weight: 700;line-height: 1;height: calc(50% - 3px/2);display: flex;align-items: center;justify-content: center;}
 .mp_interface_floor_wrap--btn-name{font-size: 14px;font-weight: 600;height: calc(50% - 3px/2);display: flex;align-items: center;justify-content: center;}
 

@@ -1,6 +1,7 @@
 // top element for custom elements
 
 // custom elemnts for interface - minimap
+const el_mp_interface_minimap = document.getElementById('mp_interface_minimap') as HTMLDivElement;
 const el_mp_interface_minimap_inner = document.getElementById('mp_interface_minimap_inner') as HTMLDivElement;
 const el_mp_interface_minimap_floor = document.getElementById('mp_interface_minimap_floor') as HTMLDivElement;
 const el_mp_interface_minimap_box = document.getElementById('mp_interface_minimap_box') as HTMLDivElement;
@@ -47,6 +48,7 @@ const el_mp_interface_floor = document.getElementById('mp_interface_floor') as H
 const el_mp_interface_floor_wrap = document.getElementById('mp_interface_floor_wrap') as HTMLDivElement;
 
 export {
+    el_mp_interface_minimap,
     el_mp_interface_minimap_floor, 
     el_mp_interface_minimap_box, 
     el_mp_interface_minimap_box_btnWrap, 

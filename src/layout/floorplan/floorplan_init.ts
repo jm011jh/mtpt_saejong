@@ -15,12 +15,7 @@ export default async function floorplanInit(sdk: any) {
   sdk.Scene.registerComponents([
     { name: 'floormap', factory: floorMapFactory}
   ]);
-  // sdk.Scene.configure(function(renderer : any, three : any, effectComposer : any) {
-  //     console.log("renderer...")
-  //     console.log(renderer)
-  //     console.log("three...")
-  //     console.log(three)
-  // })
+  // sdk.Scene.configure(function(renderer : any, three : any, effectComposer : any) {})
 
   // 등록한 층이미지 오브젝트를 사용하여 오브젝트 소환
   const [sceneObject] = await sdk.Scene.createObjects(1);
@@ -67,6 +62,7 @@ export default async function floorplanInit(sdk: any) {
   })
   // 층 바뀌면 요소들도 변하는 펑션
   function changeFloor(floor:number){
+    if(typeof floor !== 'number') return;
       el_mp_interface_floor.setAttribute('data-floor', 'floor' + floor);
       el_mp_interface_minimap_box.querySelectorAll('button.sweep').forEach((el : any) => {
           el.classList.remove('active');

@@ -1,43 +1,96 @@
-import { el_mp_interface_minimap_inner, el_mp_interface_video, el_mp_interface_video_iframe, el_mp_interface_minimap_menu } from "./layout";
+import { el_mp_interface_minimap, el_mp_interface_minimap_inner, el_mp_interface_video, el_mp_interface_video_iframe, el_mp_interface_minimap_menu } from "./layout";
 
 export default function tagInit(sdk: any) {
 
     const tagArr_fontId_tag : any[] = []
     const tagArr_fontId_video : any[] = []
+    const tagArr_fontId_link : any[] = []
+    const tagArr_fontId_down : any[] = []
+    const tagArr_fontId_up : any[] = []
+    const tagArr_fontId_right : any[] = []
     
-    sdk.Asset.registerTexture('tagIcon', '/assets/img/mp_tag_icon.png');
-    sdk.Asset.registerTexture('tagIconHover', '/assets/img/mp_tag_icon_hover.png');
+    sdk.Asset.registerTexture('tag_icon_tag', '/assets/img/mp_tag_icon_tag.png');
+    sdk.Asset.registerTexture('tag_icon_tag_hover', '/assets/img/mp_tag_icon_tag_hover.png');
+    sdk.Asset.registerTexture('tag_icon_video', '/assets/img/mp_tag_icon_video.png');
+    sdk.Asset.registerTexture('tag_icon_video_hover', '/assets/img/mp_tag_icon_video_hover.png');
+    sdk.Asset.registerTexture('tag_icon_link', '/assets/img/mp_tag_icon_link.png');
+    sdk.Asset.registerTexture('tag_icon_link_hover', '/assets/img/mp_tag_icon_link_hover.png');
+    sdk.Asset.registerTexture('tag_icon_down', '/assets/img/mp_tag_icon_down.png');
+    sdk.Asset.registerTexture('tag_icon_down_hover', '/assets/img/mp_tag_icon_down_hover.png');
+    sdk.Asset.registerTexture('tag_icon_up', '/assets/img/mp_tag_icon_up.png');
+    sdk.Asset.registerTexture('tag_icon_up_hover', '/assets/img/mp_tag_icon_up_hover.png');
+    sdk.Asset.registerTexture('tag_icon_right', '/assets/img/mp_tag_icon_right.png');
+    sdk.Asset.registerTexture('tag_icon_right_hover', '/assets/img/mp_tag_icon_right_hover.png');
 
     sdk.Tag.data.subscribe({
 
         onAdded(_index: any, item: any, _collection: any) {
-
-            if(item.fontId == 'tag') {
+            console.log(item.description)
+            sdk.Tag.editBillboard(item.id,{
+                // description: item.description,
+                description: item.description,
+            })
+            sdk.Tag.editStem(item.id, {stemVisible: false});
+            if(item.fontId === 'tag') {
+                sdk.Tag.editIcon(item.id, 'tag_icon_tag')
                 tagArr_fontId_tag.push(item)
-                sdk.Tag.editIcon(item.id, 'tagIcon')
-            } else if(item.fontId == 'video') {
-                console.log(item)
+                sdk.Tag.allowAction(item.id,{
+                    docking: true,
+                    opening: true,
+                    sharing: false,
+                    navigating: true,
+                })
+            } else if(item.fontId === 'video') {
+                sdk.Tag.editIcon(item.id, 'tag_icon_video')
                 tagArr_fontId_video.push(item)
                 sdk.Tag.allowAction(item.id,{
                     docking:false,
                     opening: false,
                     sharing: false,
+                    navigating: false,
+                })
+            } else if (item.fontId === 'link') {
+                sdk.Tag.editIcon(item.id, 'tag_icon_link')
+                tagArr_fontId_link.push(item)
+                sdk.Tag.allowAction(item.id,{
+                    docking:false,
+                    opening: true,
+                    sharing: false,
+                    navigating: true,
+                })
+            } else if (item.fontId === 'arrow-alt-circle-down') {
+                sdk.Tag.editIcon(item.id, 'tag_icon_down')
+                tagArr_fontId_down.push(item)
+                sdk.Tag.allowAction(item.id,{
+                    docking: true,
+                    opening: true,
+                    sharing: false,
+                    navigating: true,
+                })
+            } else if (item.fontId === 'arrow-alt-circle-up') {
+                sdk.Tag.editIcon(item.id, 'tag_icon_up')
+                tagArr_fontId_up.push(item)
+                sdk.Tag.allowAction(item.id,{
+                    docking: true,
+                    opening: true,
+                    sharing: false,
+                    navigating: true,
+                })
+            } else if (item.fontId === 'arrow-alt-circle-right') {
+                sdk.Tag.editIcon(item.id, 'tag_icon_right')
+                tagArr_fontId_right.push(item)
+                sdk.Tag.allowAction(item.id,{
+                    docking: true,
+                    opening: true,
+                    sharing: false,
                     navigating: true,
                 })
             }
+            else {
+                console.log(item.fontId)
+            }
 
         },
-
-        // onRemoved(index: any, item: any, collection: any) {
-        //     console.log('Tag removed from the collection', index, item, collection);
-        // },
-        // onUpdated(index: any, item: any, collection: any) {
-        //     console.log('Tag updated in place in the collection', index, item, collection);
-        // },
-        onCollectionUpdated(_collection: any) {
-            //  console.log('The collection was updated in place', _collection)
-            console.log(tagArr_fontId_video)
-        }
 
     })
 
@@ -51,19 +104,30 @@ export default function tagInit(sdk: any) {
             
             if (newState.hovered !== this.prevState.hovered) {
                 if (newState.hovered) {
-                    tagArr_fontId_tag.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tagIconHover') : '')
+                    tagArr_fontId_tag.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tag_icon_tag_hover') : '')
+                    tagArr_fontId_video.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tag_icon_video_hover') : '')
+                    tagArr_fontId_link.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tag_icon_link_hover') : '')
+                    tagArr_fontId_down.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tag_icon_down_hover') : '')
+                    tagArr_fontId_up.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tag_icon_up_hover') : '')
+                    tagArr_fontId_right.map(item => item.id == newState.hovered ? sdk.Tag.editIcon(newState.hovered, 'tag_icon_right_hover') : '')
+                    // tagArr_fontId_video.forEach(item => { if(item.id == newState.hovered) { sdk.Tag.editIcon(item.id, 'tag_icon_video_hover') } })
                 } else {
-                    tagArr_fontId_tag.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tagIcon') : '')
+                    tagArr_fontId_tag.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tag_icon_tag') : '')
+                    tagArr_fontId_video.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tag_icon_video') : '')
+                    tagArr_fontId_link.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tag_icon_link') : '')
+                    tagArr_fontId_down.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tag_icon_down') : '')
+                    tagArr_fontId_up.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tag_icon_up') : '')
+                    tagArr_fontId_right.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tag_icon_right') : '')
                 }
             }
 
             if (newState.docked !== this.prevState.docked) {
                 if (newState.docked) {
-                    console.log(newState.docked, 'was docked');
+                    el_mp_interface_minimap.classList.add('close')
                     el_mp_interface_minimap_inner.classList.add('close')
                     el_mp_interface_minimap_menu.classList.add('close')
                 } else {
-                    console.log(this.prevState.docked, 'was undocked');
+                    el_mp_interface_minimap.classList.remove('close')
                     el_mp_interface_minimap_inner.classList.remove('close')
                     el_mp_interface_minimap_menu.classList.remove('close')
                 }
@@ -73,7 +137,6 @@ export default function tagInit(sdk: any) {
             const [selected = null] = newState.selected; // destructure and coerce the first Set element to null
             if (selected !== this.prevState.selected) {
                 if (selected) {
-                    console.log(selected, 'was selected')
 
                     if(tagArr_fontId_video.some(item => item.id == selected)) {
 

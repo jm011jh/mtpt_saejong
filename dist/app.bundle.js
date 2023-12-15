@@ -1450,9 +1450,6 @@ showcase.addEventListener('load', function () {
             Object(_layout_minimap_minimap_init__WEBPACK_IMPORTED_MODULE_1__["default"])(sdk);
             Object(_layout_tag_init__WEBPACK_IMPORTED_MODULE_2__["default"])(sdk);
             Object(_layout_floorplan_floorplan_init__WEBPACK_IMPORTED_MODULE_3__["default"])(sdk);
-            const iframeDocument = showcase.contentDocument || showcase.contentWindow.document;
-            const iframeBody = iframeDocument.querySelector('body');
-            console.log(iframeBody);
             showcase.contentWindow.postMessage('hello from parent', '*');
         }
         catch (e) {
@@ -1525,7 +1522,7 @@ function floorplanInit(sdk) {
         var floorNow = 0;
         var isFloorPlan = false;
         // 뷰 변경 감지
-        sdk.Mode.current.subscribe(function (mode, previous) {
+        yield sdk.Mode.current.subscribe(function (mode, previous) {
             if (mode == 'mode.floorplan') {
                 isFloorPlan = true;
             }
@@ -1551,7 +1548,6 @@ function floorplanInit(sdk) {
         });
         // 층 바뀌면 요소들도 변하는 펑션
         function changeFloor(floor) {
-            console.log(floor);
             if (floor > 2) {
                 floor = 2;
             }
@@ -1646,10 +1642,10 @@ const FloorMap = function () {
     };
     this.onEvent = (type, data) => {
         if (type == 'close') {
-            console.log('this one is closed');
+            // console.log('this one is closed')
         }
         else if (type == 'open') {
-            console.log('this one is opened');
+            // console.log('this one is opened')
         }
     };
     this.onInputsUpdated = (previous) => {
@@ -1792,7 +1788,6 @@ function minimapInit(sdk) {
             },
             set: function (newUuid) {
                 this._newUuid = newUuid;
-                console.log(newUuid);
                 const btn = document.getElementById('p' + newUuid);
                 if (btn) {
                     _layout__WEBPACK_IMPORTED_MODULE_1__["el_mp_interface_minimap_box"].querySelectorAll('.sweep').forEach((el) => {
@@ -1938,10 +1933,11 @@ function minimapInit(sdk) {
             });
         });
     });
-    // 카메라 감지
-    sdk.on(sdk.Camera.Event.MOVE, (camera) => {
-        // cameraY 좌표값 소수점 버리기
+    sdk.Camera.pose.subscribe(function (camera) {
         _layout__WEBPACK_IMPORTED_MODULE_1__["el_mp_interface_minimap_box_user_rotate"].style.transform = `rotate(${0 - Math.floor(camera.rotation.y)}deg)`;
+    });
+    document.getElementById('mp_interface_link_start').addEventListener('click', function () {
+        sdk.Tour.step(0);
     });
 }
 
@@ -1988,99 +1984,113 @@ var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _argume
 
 function tagInit(sdk) {
     return __awaiter(this, void 0, void 0, function* () {
+        var onetimePush = true;
+        const tagArr = [];
+        const tagPosArr = [];
+        const tagIdArr = [];
         const tagArr_fontId_tag = [];
         const tagArr_fontId_video = [];
         const tagArr_fontId_link = [];
         const tagArr_fontId_down = [];
         const tagArr_fontId_up = [];
         const tagArr_fontId_right = [];
-        sdk.Asset.registerTexture('tag_icon_tag', '/assets/img/mp_tag_icon_tag.png');
-        sdk.Asset.registerTexture('tag_icon_tag_hover', '/assets/img/mp_tag_icon_tag_hover.png');
-        sdk.Asset.registerTexture('tag_icon_video', '/assets/img/mp_tag_icon_video.png');
-        sdk.Asset.registerTexture('tag_icon_video_hover', '/assets/img/mp_tag_icon_video_hover.png');
-        sdk.Asset.registerTexture('tag_icon_link', '/assets/img/mp_tag_icon_link.png');
-        sdk.Asset.registerTexture('tag_icon_link_hover', '/assets/img/mp_tag_icon_link_hover.png');
-        sdk.Asset.registerTexture('tag_icon_down', '/assets/img/mp_tag_icon_down.png');
-        sdk.Asset.registerTexture('tag_icon_down_hover', '/assets/img/mp_tag_icon_down_hover.png');
-        sdk.Asset.registerTexture('tag_icon_up', '/assets/img/mp_tag_icon_up.png');
-        sdk.Asset.registerTexture('tag_icon_up_hover', '/assets/img/mp_tag_icon_up_hover.png');
-        sdk.Asset.registerTexture('tag_icon_right', '/assets/img/mp_tag_icon_right.png');
-        sdk.Asset.registerTexture('tag_icon_right_hover', '/assets/img/mp_tag_icon_right_hover.png');
+        yield sdk.Asset.registerTexture('tag_icon_tag', '/assets/img/mp_tag_icon_tag.png');
+        yield sdk.Asset.registerTexture('tag_icon_tag_hover', '/assets/img/mp_tag_icon_tag_hover.png');
+        yield sdk.Asset.registerTexture('tag_icon_video', '/assets/img/mp_tag_icon_video.png');
+        yield sdk.Asset.registerTexture('tag_icon_video_hover', '/assets/img/mp_tag_icon_video_hover.png');
+        yield sdk.Asset.registerTexture('tag_icon_link', '/assets/img/mp_tag_icon_link.png');
+        yield sdk.Asset.registerTexture('tag_icon_link_hover', '/assets/img/mp_tag_icon_link_hover.png');
+        yield sdk.Asset.registerTexture('tag_icon_down', '/assets/img/mp_tag_icon_down.png');
+        yield sdk.Asset.registerTexture('tag_icon_down_hover', '/assets/img/mp_tag_icon_down_hover.png');
+        yield sdk.Asset.registerTexture('tag_icon_up', '/assets/img/mp_tag_icon_up.png');
+        yield sdk.Asset.registerTexture('tag_icon_up_hover', '/assets/img/mp_tag_icon_up_hover.png');
+        yield sdk.Asset.registerTexture('tag_icon_right', '/assets/img/mp_tag_icon_right.png');
+        yield sdk.Asset.registerTexture('tag_icon_right_hover', '/assets/img/mp_tag_icon_right_hover.png');
         yield sdk.Tag.data.subscribe({
             onAdded(_index, item, _collection) {
-                return __awaiter(this, void 0, void 0, function* () {
-                    // sdk.Tag.editBillboard(item.id,{
-                    //     description: item.description,
-                    // })
-                    sdk.Tag.editStem(item.id, { stemVisible: false });
-                    if (item.fontId === 'tag') {
-                        sdk.Tag.editIcon(item.id, 'tag_icon_tag');
-                        tagArr_fontId_tag.push(item);
-                        sdk.Tag.allowAction(item.id, {
-                            docking: true,
-                            opening: true,
-                            sharing: false,
-                            navigating: true,
-                        });
+                // sdk.Tag.editBillboard(item.id,{
+                //     description: item.description,
+                // })
+                sdk.Tag.editStem(item.id, { stemVisible: false });
+                if (item.fontId === 'tag') {
+                    sdk.Tag.editIcon(item.id, 'tag_icon_tag');
+                    tagArr_fontId_tag.push(item);
+                    sdk.Tag.allowAction(item.id, {
+                        docking: true,
+                        opening: true,
+                        sharing: false,
+                        navigating: true,
+                    });
+                }
+                else if (item.fontId === 'video') {
+                    sdk.Tag.editIcon(item.id, 'tag_icon_video');
+                    tagArr_fontId_video.push(item);
+                    sdk.Tag.allowAction(item.id, {
+                        docking: false,
+                        opening: false,
+                        sharing: false,
+                        navigating: false,
+                    });
+                }
+                else if (item.fontId === 'link') {
+                    sdk.Tag.editIcon(item.id, 'tag_icon_link');
+                    tagArr_fontId_link.push(item);
+                    sdk.Tag.allowAction(item.id, {
+                        docking: false,
+                        opening: true,
+                        sharing: false,
+                        navigating: true,
+                    });
+                }
+                else if (item.fontId === 'arrow-alt-circle-down') {
+                    sdk.Tag.editIcon(item.id, 'tag_icon_down');
+                    tagArr_fontId_down.push(item);
+                    sdk.Tag.allowAction(item.id, {
+                        docking: true,
+                        opening: true,
+                        sharing: false,
+                        navigating: true,
+                    });
+                }
+                else if (item.fontId === 'arrow-alt-circle-up') {
+                    sdk.Tag.editIcon(item.id, 'tag_icon_up');
+                    tagArr_fontId_up.push(item);
+                    sdk.Tag.allowAction(item.id, {
+                        docking: true,
+                        opening: true,
+                        sharing: false,
+                        navigating: true,
+                    });
+                }
+                else if (item.fontId === 'arrow-alt-circle-right') {
+                    sdk.Tag.editIcon(item.id, 'tag_icon_right');
+                    tagArr_fontId_right.push(item);
+                    sdk.Tag.allowAction(item.id, {
+                        docking: true,
+                        opening: true,
+                        sharing: false,
+                        navigating: true,
+                    });
+                }
+                else {
+                    // console.log(item.fontId)
+                }
+            },
+            onCollectionUpdated(collection) {
+                if (onetimePush) {
+                    tagIdArr.length = 0;
+                    tagArr.length = 0;
+                    tagPosArr.length = 0;
+                    for (let tag of collection) {
+                        tagIdArr.push(tag[0]);
+                        tagArr.push(Object.assign({}, tag[1]));
+                        tagPosArr.push(Object.assign({}, tag[1].anchorPosition));
                     }
-                    else if (item.fontId === 'video') {
-                        sdk.Tag.editIcon(item.id, 'tag_icon_video');
-                        tagArr_fontId_video.push(item);
-                        sdk.Tag.allowAction(item.id, {
-                            docking: false,
-                            opening: false,
-                            sharing: false,
-                            navigating: false,
-                        });
-                    }
-                    else if (item.fontId === 'link') {
-                        console.log(item);
-                        sdk.Tag.editIcon(item.id, 'tag_icon_link');
-                        tagArr_fontId_link.push(item);
-                        sdk.Tag.allowAction(item.id, {
-                            docking: false,
-                            opening: true,
-                            sharing: false,
-                            navigating: true,
-                        });
-                    }
-                    else if (item.fontId === 'arrow-alt-circle-down') {
-                        sdk.Tag.editIcon(item.id, 'tag_icon_down');
-                        tagArr_fontId_down.push(item);
-                        sdk.Tag.allowAction(item.id, {
-                            docking: true,
-                            opening: true,
-                            sharing: false,
-                            navigating: true,
-                        });
-                    }
-                    else if (item.fontId === 'arrow-alt-circle-up') {
-                        sdk.Tag.editIcon(item.id, 'tag_icon_up');
-                        tagArr_fontId_up.push(item);
-                        sdk.Tag.allowAction(item.id, {
-                            docking: true,
-                            opening: true,
-                            sharing: false,
-                            navigating: true,
-                        });
-                    }
-                    else if (item.fontId === 'arrow-alt-circle-right') {
-                        sdk.Tag.editIcon(item.id, 'tag_icon_right');
-                        tagArr_fontId_right.push(item);
-                        sdk.Tag.allowAction(item.id, {
-                            docking: true,
-                            opening: true,
-                            sharing: false,
-                            navigating: true,
-                        });
-                    }
-                    else {
-                        console.log(item.fontId);
-                    }
-                });
+                }
+                onetimePush = false;
             },
         });
-        sdk.Tag.openTags.subscribe({
+        yield sdk.Tag.openTags.subscribe({
             prevState: {
                 hovered: null,
                 docked: null,
@@ -2130,12 +2140,36 @@ function tagInit(sdk) {
                         }
                     }
                     else {
-                        console.log(this.prevState.selected, 'was deselected');
+                        // console.log(this.prevState.selected, 'was deselected');
                     }
                 }
                 // clone and store the new state
                 this.prevState = Object.assign(Object.assign({}, newState), { selected });
             },
+        });
+        yield sdk.Mode.current.subscribe(function (mode, _previous) {
+            if (mode == 'mode.inside') {
+                tagIdArr.forEach((item, idx) => {
+                    sdk.Tag.editPosition(item, {
+                        anchorPosition: {
+                            x: tagPosArr[idx].x,
+                            y: tagPosArr[idx].y,
+                            z: tagPosArr[idx].z,
+                        }
+                    });
+                });
+            }
+            else {
+                tagIdArr.forEach((item) => {
+                    sdk.Tag.editPosition(item, {
+                        anchorPosition: {
+                            x: 9999,
+                            y: 9999,
+                            z: 9999,
+                        }
+                    });
+                });
+            }
         });
     });
 }

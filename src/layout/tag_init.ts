@@ -2,6 +2,11 @@ import { el_mp_interface_minimap, el_mp_interface_minimap_inner, el_mp_interface
 
 export default async function tagInit(sdk: any) {
 
+    var onetimePush = true;
+    const tagArr : any[] = []
+    const tagPosArr : any[] = []
+    const tagIdArr : any[] = []
+
     const tagArr_fontId_tag : any[] = []
     const tagArr_fontId_video : any[] = []
     const tagArr_fontId_link : any[] = []
@@ -9,22 +14,22 @@ export default async function tagInit(sdk: any) {
     const tagArr_fontId_up : any[] = []
     const tagArr_fontId_right : any[] = []
     
-    sdk.Asset.registerTexture('tag_icon_tag', '/assets/img/mp_tag_icon_tag.png');
-    sdk.Asset.registerTexture('tag_icon_tag_hover', '/assets/img/mp_tag_icon_tag_hover.png');
-    sdk.Asset.registerTexture('tag_icon_video', '/assets/img/mp_tag_icon_video.png');
-    sdk.Asset.registerTexture('tag_icon_video_hover', '/assets/img/mp_tag_icon_video_hover.png');
-    sdk.Asset.registerTexture('tag_icon_link', '/assets/img/mp_tag_icon_link.png');
-    sdk.Asset.registerTexture('tag_icon_link_hover', '/assets/img/mp_tag_icon_link_hover.png');
-    sdk.Asset.registerTexture('tag_icon_down', '/assets/img/mp_tag_icon_down.png');
-    sdk.Asset.registerTexture('tag_icon_down_hover', '/assets/img/mp_tag_icon_down_hover.png');
-    sdk.Asset.registerTexture('tag_icon_up', '/assets/img/mp_tag_icon_up.png');
-    sdk.Asset.registerTexture('tag_icon_up_hover', '/assets/img/mp_tag_icon_up_hover.png');
-    sdk.Asset.registerTexture('tag_icon_right', '/assets/img/mp_tag_icon_right.png');
-    sdk.Asset.registerTexture('tag_icon_right_hover', '/assets/img/mp_tag_icon_right_hover.png');
+    await sdk.Asset.registerTexture('tag_icon_tag', '/assets/img/mp_tag_icon_tag.png');
+    await sdk.Asset.registerTexture('tag_icon_tag_hover', '/assets/img/mp_tag_icon_tag_hover.png');
+    await sdk.Asset.registerTexture('tag_icon_video', '/assets/img/mp_tag_icon_video.png');
+    await sdk.Asset.registerTexture('tag_icon_video_hover', '/assets/img/mp_tag_icon_video_hover.png');
+    await sdk.Asset.registerTexture('tag_icon_link', '/assets/img/mp_tag_icon_link.png');
+    await sdk.Asset.registerTexture('tag_icon_link_hover', '/assets/img/mp_tag_icon_link_hover.png');
+    await sdk.Asset.registerTexture('tag_icon_down', '/assets/img/mp_tag_icon_down.png');
+    await sdk.Asset.registerTexture('tag_icon_down_hover', '/assets/img/mp_tag_icon_down_hover.png');
+    await sdk.Asset.registerTexture('tag_icon_up', '/assets/img/mp_tag_icon_up.png');
+    await sdk.Asset.registerTexture('tag_icon_up_hover', '/assets/img/mp_tag_icon_up_hover.png');
+    await sdk.Asset.registerTexture('tag_icon_right', '/assets/img/mp_tag_icon_right.png');
+    await sdk.Asset.registerTexture('tag_icon_right_hover', '/assets/img/mp_tag_icon_right_hover.png');
 
     await sdk.Tag.data.subscribe({
 
-        async onAdded(_index: any, item: any, _collection: any) {
+        onAdded(_index: any, item: any, _collection: any) {
             // sdk.Tag.editBillboard(item.id,{
             //     description: item.description,
             // })
@@ -48,7 +53,6 @@ export default async function tagInit(sdk: any) {
                     navigating: false,
                 })
             } else if (item.fontId === 'link') {
-                console.log(item)
                 sdk.Tag.editIcon(item.id, 'tag_icon_link')
                 tagArr_fontId_link.push(item)
                 sdk.Tag.allowAction(item.id,{
@@ -86,14 +90,28 @@ export default async function tagInit(sdk: any) {
                 })
             }
             else {
-                console.log(item.fontId)
+                // console.log(item.fontId)
             }
 
         },
+        onCollectionUpdated(collection : any) {
+            if(onetimePush){
+
+                tagIdArr.length = 0
+                tagArr.length = 0
+                tagPosArr.length = 0
+                for(let tag of collection ) {
+                    tagIdArr.push(tag[0])
+                    tagArr.push({...tag[1]})
+                    tagPosArr.push({...tag[1].anchorPosition})
+                }
+
+            }
+            onetimePush = false;
+        },
 
     })
-
-    sdk.Tag.openTags.subscribe({
+    await sdk.Tag.openTags.subscribe({
         prevState: {
             hovered: null, // 태그 호버 여부
             docked: null, // 태크 클릭 시 나오는 더보기 팝업
@@ -119,7 +137,6 @@ export default async function tagInit(sdk: any) {
                     tagArr_fontId_right.map(item => item.id == this.prevState.hovered ? sdk.Tag.editIcon(this.prevState.hovered, 'tag_icon_right') : '')
                 }
             }
-
             if (newState.docked !== this.prevState.docked) {
                 if (newState.docked) {
                     el_mp_interface_minimap.classList.add('close')
@@ -133,7 +150,6 @@ export default async function tagInit(sdk: any) {
                     el_mp_interface_floor.classList.remove('close')
                 }
             }
-
             // only compare the first 'selected' since only one tag is currently supported
             const [selected = null] = newState.selected; // destructure and coerce the first Set element to null
             if (selected !== this.prevState.selected) {
@@ -147,7 +163,7 @@ export default async function tagInit(sdk: any) {
                     }
                     
                 } else {
-                    console.log(this.prevState.selected, 'was deselected');
+                    // console.log(this.prevState.selected, 'was deselected');
                 }
             }
 
@@ -159,4 +175,29 @@ export default async function tagInit(sdk: any) {
         },
     })
 
+    await sdk.Mode.current.subscribe(function (mode: any, _previous: any) {
+
+        if(mode == 'mode.inside') {
+            tagIdArr.forEach((item : any, idx : any) => {
+                sdk.Tag.editPosition(item, {
+                    anchorPosition : {
+                        x:tagPosArr[idx].x,
+                        y:tagPosArr[idx].y,
+                        z:tagPosArr[idx].z,
+                    }
+                })
+            })
+        } else {
+            tagIdArr.forEach((item : any) => {
+                sdk.Tag.editPosition(item, {
+                    anchorPosition : {
+                        x:9999,
+                        y:9999,
+                        z:9999,
+                    }
+                })
+            })
+        }
+
+    })
 }

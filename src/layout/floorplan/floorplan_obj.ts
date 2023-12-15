@@ -37,9 +37,9 @@ const FloorMap: FloorMapConstructor = function (this: FloorMap) {
  
     this.onEvent = (type : any, data : any) => {
         if (type == 'close') {
-            console.log('this one is closed')
+            // console.log('this one is closed')
         } else if (type == 'open') {
-            console.log('this one is opened')
+            // console.log('this one is opened')
         }
     }
  

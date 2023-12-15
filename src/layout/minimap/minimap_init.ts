@@ -17,7 +17,6 @@ export default function minimapInit(sdk : any){
             },
             set: function(newUuid : any){
                 this._newUuid = newUuid;
-                console.log(newUuid)
 
                 const btn = document.getElementById('p' + newUuid);
 
@@ -177,10 +176,10 @@ export default function minimapInit(sdk : any){
         })
 
     })
-
-    // 카메라 감지
-    sdk.on(sdk.Camera.Event.MOVE, ( camera : any ) => {
-        // cameraY 좌표값 소수점 버리기
+    sdk.Camera.pose.subscribe(function (camera : any) {
         el_mp_interface_minimap_box_user_rotate.style.transform = `rotate(${0 - Math.floor(camera.rotation.y)}deg)`;
+    })
+    document.getElementById('mp_interface_link_start').addEventListener('click',function(){
+        sdk.Tour.step(0)
     })
 }

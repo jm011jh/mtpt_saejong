@@ -38,7 +38,7 @@ export default async function floorplanInit(sdk: any) {
   var floorNow = 0;
   var isFloorPlan = false;
   // 뷰 변경 감지
-  sdk.Mode.current.subscribe(function (mode: any, previous: any) {
+  await sdk.Mode.current.subscribe(function (mode: any, previous: any) {
     if (mode == 'mode.floorplan') {
       isFloorPlan = true;
     } else if (mode == 'mode.inside' || mode == 'mode.dollhouse') {
@@ -59,10 +59,11 @@ export default async function floorplanInit(sdk: any) {
       btnViewInside.classList.remove('active')
       btnViewFloorplan.classList.add('active')
     }
+
   })
   // 층 바뀌면 요소들도 변하는 펑션
   function changeFloor(floor:number){
-    console.log(floor)
+
     if(floor > 2) {floor = 2}
     if(floor < 0) {floor = 0}
     if(typeof floor !== 'number') return;

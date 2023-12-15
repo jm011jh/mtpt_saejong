@@ -53,13 +53,13 @@ export default async function testInit(sdk : any) {
         }
     ]);
     sdk.Scene.configure(function(renderer : any, three : any, effectComposer : any) {
-        console.log("renderer...")
-        console.log(renderer)
-        console.log("three...")
-        console.log(three)
+        // console.log("renderer...")
+        // console.log(renderer)
+        // console.log("three...")
+        // console.log(three)
     })
     const [sceneObject] = await sdk.Scene.createObjects(1);
-    console.log(sceneObject)
+    // console.log(sceneObject)
     const node_testBox = sceneObject.addNode()
     // const node_testBox = sdk.Scene.createNode()
     node_testBox.addComponent('testbox')

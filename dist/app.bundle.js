@@ -1774,6 +1774,10 @@ __webpack_require__.r(__webpack_exports__);
 
 function minimapInit(sdk) {
     var minX, minY, maxX, maxY;
+    var mapX = 188;
+    var mapY = 75;
+    var mapXPadding = 5;
+    var mapYPadding = 10;
     //실시간으로 변하는 값 감지를 위한 객체
     const settings = {
         floor: 0,
@@ -1860,8 +1864,8 @@ function minimapInit(sdk) {
         if (p) {
             var btn = document.createElement('BUTTON');
             var cList = 'sweep z-depth-3';
-            var x = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(p.x, minX, maxX, 75, 10);
-            var z = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(p.y, minY, maxY, 160, 17);
+            var x = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(p.x, minX, maxX, mapY, mapYPadding);
+            var z = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(p.y, minY, maxY, mapX, mapXPadding);
             btn.setAttribute('id', 'p' + p.pid);
             btn.setAttribute('value', p.pid);
             btn.setAttribute('floor', p.floor);
@@ -1910,7 +1914,7 @@ function minimapInit(sdk) {
                 const viewPoint = data.sweeps[i];
                 floorPointArr[viewPoint.floor].push(viewPoint);
             }
-            // 층별 이미지 생성
+            // 미니맵에 층별 이미지 생성
             floorPointArr.forEach((floor, i) => {
                 let minimapDiv = document.createElement('DIV');
                 minimapDiv.classList.add('mp_interface_minimap_box--floor');
@@ -1930,6 +1934,15 @@ function minimapInit(sdk) {
                 });
                 settings.newUuid = to;
                 settings.oldUuid = from;
+            });
+            //마지막으로 유저 아이콘 위치 시작지점에 배치
+            const startPosition = sdk.Camera.getPose();
+            startPosition.then((data) => {
+                var x = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(data.position.x, minX, maxX, mapY, mapYPadding);
+                var z = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(data.position.z, minY, maxY, mapX, mapXPadding);
+                console.log(x, z);
+                _layout__WEBPACK_IMPORTED_MODULE_1__["el_mp_interface_minimap_box_user"].style.left = x.toString() + '%';
+                _layout__WEBPACK_IMPORTED_MODULE_1__["el_mp_interface_minimap_box_user"].style.top = z.toString() + '%';
             });
         });
     });

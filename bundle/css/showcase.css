@@ -564,7 +564,7 @@
  .mp-nova-btn-tertiary{font-weight: 600; color: var(--black02);}
  .attachment.attachment-upload{border: 0px solid #000 !important;}
  @media all and (max-width:769px) {
-  .tags-panel .tag-view-panel-header{padding-top: 20px;}
+  .tags-panel .tag-view-panel-header{padding-top: 20px;margin-top: 0}
  }
 
 

@@ -543,7 +543,7 @@
  .modal-background{display: flex;align-items: center;}
  .share-modal{width: calc(100% - 32px);max-width: 480px;}
  /* 메타태그 사이드 팝업 */
- .panels .tag-view-panel-header{margin-top: 12px;}
+ .panels .tag-view-panel-header{margin-top: 32px;}
  .tags-panel .tag-view-panel-header-contents{gap: 12px;}
  .panels .close-button .icon-close{display: block;width: 12px;height: 12px;position: relative;}
  .panels .close-button .icon-close::before{content: '';position: absolute;display: block;width: 16px;height: 2px;background-color: #000;top: 50%;left: 50%;transform: translate(-50%,-50%) rotate(45deg);}
@@ -564,7 +564,7 @@
  .mp-nova-btn-tertiary{font-weight: 600; color: var(--black02);}
  .attachment.attachment-upload{border: 0px solid #000 !important;}
  @media all and (max-width:769px) {
-  .tags-panel .tag-view-panel-header{padding-top: 20px;}
+  .tags-panel .tag-view-panel-header{padding-top: 20px;margin-top: 0}
  }
 
 

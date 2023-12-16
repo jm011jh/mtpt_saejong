@@ -2,6 +2,10 @@ import { scaleToContainer } from "./util";
 import {el_mp_interface_minimap_floor, el_mp_interface_minimap_box, el_mp_interface_minimap_box_btnWrap, el_mp_interface_minimap_box_user, el_mp_interface_minimap_box_user_rotate, el_mp_interface_floor_wrap, } from '../layout'
 export default function minimapInit(sdk : any){
     var minX : number, minY : number, maxX : number, maxY : number;
+    var mapX = 188;
+    var mapY = 75;
+    var mapXPadding = 5;
+    var mapYPadding = 10;
 
     //실시간으로 변하는 값 감지를 위한 객체
     const settings = {
@@ -92,8 +96,8 @@ export default function minimapInit(sdk : any){
 
             var btn = document.createElement('BUTTON');
             var cList = 'sweep z-depth-3';
-            var x = scaleToContainer(p.x, minX, maxX, 75, 10);
-            var z = scaleToContainer(p.y, minY, maxY, 160, 17);
+            var x = scaleToContainer(p.x, minX, maxX, mapY, mapYPadding);
+            var z = scaleToContainer(p.y, minY, maxY, mapX, mapXPadding);
     
             btn.setAttribute('id', 'p' + p.pid);
             btn.setAttribute('value', p.pid);
@@ -149,8 +153,7 @@ export default function minimapInit(sdk : any){
                 const viewPoint = data.sweeps[i];
                 floorPointArr[viewPoint.floor].push(viewPoint);
             }
-            
-            // 층별 이미지 생성
+            // 미니맵에 층별 이미지 생성
             floorPointArr.forEach((floor : any, i : any) => {
                 let minimapDiv = document.createElement('DIV');
                 minimapDiv.classList.add('mp_interface_minimap_box--floor');
@@ -171,6 +174,16 @@ export default function minimapInit(sdk : any){
                 settings.newUuid = to;
                 settings.oldUuid = from;
                 
+            })
+
+            //마지막으로 유저 아이콘 위치 시작지점에 배치
+            const startPosition = sdk.Camera.getPose();
+            startPosition.then((data : any) => {
+                var x = scaleToContainer(data.position.x, minX, maxX, mapY, mapYPadding);
+                var z = scaleToContainer(data.position.z, minY, maxY, mapX, mapXPadding);
+                console.log(x,z)
+                el_mp_interface_minimap_box_user.style.left = x.toString() + '%';
+                el_mp_interface_minimap_box_user.style.top = z.toString() + '%';
             })
             
         })

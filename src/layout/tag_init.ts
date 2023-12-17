@@ -56,7 +56,7 @@ export default async function tagInit(sdk: any) {
                 sdk.Tag.editIcon(item.id, 'tag_icon_link')
                 tagArr_fontId_link.push(item)
                 sdk.Tag.allowAction(item.id,{
-                    docking:false,
+                    docking:true,
                     opening: true,
                     sharing: false,
                     navigating: true,

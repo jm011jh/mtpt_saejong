@@ -493,6 +493,7 @@
  .tag-billboard-contents{background-color: #fff;color: #000;}
  .mp-nova-btn-tertiary:hover:not(.mp-nova-btn-disabled), .mp-nova-btn-tertiary:hover:not(:disabled), .mp-nova-btn-tertiary:hover:not([disabled]) {color: unset !important;}
  
+ .tags-panel .tag-view-panel-header.no-media:before,
   .collapsible-list-items .mp-nova-btn:nth-child(5),
   .collapsible-list-items .mp-nova-btn:nth-child(6),
   .collapsible-list-items .mp-nova-btn:nth-child(7),
@@ -552,6 +553,7 @@
  .close-button{position: static;}
  .list-nav .list-nav-label{color: var(--black02);font-size: 12px;font-weight: 600;}
  .list-nav .nova-icon{color: #000;}
+ .tags-panel .tag-view-panel-header.no-media{padding-top: 43px;}
 
 
  .tags-panel .tag-view-panel-header{padding: 0 38px;}
@@ -564,7 +566,7 @@
  .mp-nova-btn-tertiary{font-weight: 600; color: var(--black02);}
  .attachment.attachment-upload{border: 0px solid #000 !important;}
  @media all and (max-width:769px) {
-  .tags-panel .tag-view-panel-header{padding-top: 20px;margin-top: 0}
+  .tags-panel .tag-view-panel-header{padding-top: 20px;margin-top: 0;padding-bottom: 20px;}
  }
 
 

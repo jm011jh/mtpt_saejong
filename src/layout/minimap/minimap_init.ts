@@ -181,7 +181,6 @@ export default function minimapInit(sdk : any){
             startPosition.then((data : any) => {
                 var x = scaleToContainer(data.position.x, minX, maxX, mapY, mapYPadding);
                 var z = scaleToContainer(data.position.z, minY, maxY, mapX, mapXPadding);
-                console.log(x,z)
                 el_mp_interface_minimap_box_user.style.left = x.toString() + '%';
                 el_mp_interface_minimap_box_user.style.top = z.toString() + '%';
             })

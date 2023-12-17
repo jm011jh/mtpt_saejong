@@ -1712,10 +1712,6 @@ el_mp_interface_loading_img.src = './assets/img/loading_logo.png';
 el_mp_interface_loading.appendChild(el_mp_interface_loading_img);
 // custom element for interface = welcome
 const el_mp_interface_welcome = document.getElementById('mp_interface_welcome');
-const el_mp_interface_welcome_imgArr = el_mp_interface_welcome.querySelectorAll('.mp_interface_welcome--cont-row-item-img img');
-el_mp_interface_welcome_imgArr.forEach((img, i) => {
-    img.src = `./assets/img/mp_interface_welcome_img${i}.png`;
-});
 // custom element for interface = video
 const el_mp_interface_video = document.getElementById('mp_interface_video');
 const el_mp_interface_video_iframe = el_mp_interface_video.querySelector('iframe');
@@ -1940,7 +1936,6 @@ function minimapInit(sdk) {
             startPosition.then((data) => {
                 var x = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(data.position.x, minX, maxX, mapY, mapYPadding);
                 var z = Object(_util__WEBPACK_IMPORTED_MODULE_0__["scaleToContainer"])(data.position.z, minY, maxY, mapX, mapXPadding);
-                console.log(x, z);
                 _layout__WEBPACK_IMPORTED_MODULE_1__["el_mp_interface_minimap_box_user"].style.left = x.toString() + '%';
                 _layout__WEBPACK_IMPORTED_MODULE_1__["el_mp_interface_minimap_box_user"].style.top = z.toString() + '%';
             });
@@ -2049,7 +2044,7 @@ function tagInit(sdk) {
                     sdk.Tag.editIcon(item.id, 'tag_icon_link');
                     tagArr_fontId_link.push(item);
                     sdk.Tag.allowAction(item.id, {
-                        docking: false,
+                        docking: true,
                         opening: true,
                         sharing: false,
                         navigating: true,

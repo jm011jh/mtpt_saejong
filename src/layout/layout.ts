@@ -34,10 +34,6 @@ const el_mp_interface_loading_img = document.createElement('img') as HTMLImageEl
 
 // custom element for interface = welcome
 const el_mp_interface_welcome = document.getElementById('mp_interface_welcome') as HTMLDivElement;
-const el_mp_interface_welcome_imgArr = el_mp_interface_welcome.querySelectorAll('.mp_interface_welcome--cont-row-item-img img') as NodeListOf<HTMLImageElement>;
-el_mp_interface_welcome_imgArr.forEach((img : HTMLImageElement, i : number) => {
-    img.src = `./assets/img/mp_interface_welcome_img${i}.png`;
-})
 
 // custom element for interface = video
 const el_mp_interface_video = document.getElementById('mp_interface_video') as HTMLDivElement;

@@ -157,7 +157,8 @@ export default function minimapInit(sdk : any){
             floorPointArr.forEach((floor : any, i : any) => {
                 let minimapDiv = document.createElement('DIV');
                 minimapDiv.classList.add('mp_interface_minimap_box--floor');
-                minimapDiv.style.backgroundImage = `url(./assets/img/floor${Number(i + 1)}.png)`;
+                // minimapDiv.style.backgroundImage = `url(./assets/img/floor${Number(i + 1)}.png)`;
+                minimapDiv.style.backgroundImage = `url(./assets/img/floor${Number(i + 1)}.svg)`;
                 el_mp_interface_minimap_box.appendChild(minimapDiv);
             })
             // 위치 이동 감지... 뷰포인트 버튼을 생성하고 나서 실행해야해서 이 곳에 위치했습니다.

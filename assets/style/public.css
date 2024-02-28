@@ -99,7 +99,7 @@
 #mp_interface_link{position: fixed;top: var(--outsideGutter);left: var(--outsideGutter);display: flex;gap: 16px;}
 .mp_interface_link_btn{display: flex;align-items: center;justify-content: center;width: 80px;height: 80px;border: 1px solid var(--gray04);background-color: var(--black02);flex-direction: column;color: #fff;text-decoration: none;border-radius: 8px;cursor: pointer;padding: 10px 0 5px;}
 .mp_interface_link_btn svg{width: 34px;height: 37px;}
-.mp_interface_link_btn p{font-size: 14px;height: 28px;display: flex;align-items: center;text-align: center;justify-content: center;}
+.mp_interface_link_btn p{font-size: 14px;height: 28px;display: flex;align-items: center;text-align: center;justify-content: center;font-weight: 600;}
 .mp_interface_link_btn:hover{background-color: #66666688;border-color: var(--gray02);}
 .mp_interface_link_btn:hover p{color: #fff;border-color: #fff;}
 .mp_interface_link_btn:hover svg .svg--stroke{stroke: #fff !important;}
@@ -159,8 +159,9 @@
     #mp_interface_minimap{max-width: 220px;}
 }
 /* interface - loading */
-#mp_interface_loading{position: fixed;top: 0;left: 0;width: 100%;height: 100%;background-size: cover;background-position: center center;background-repeat: no-repeat;z-index: 99;display: flex;align-items: center;justify-content: center;padding: 0 var(--outsideGutter);}
+#mp_interface_loading{position: fixed;top: 0;left: 0;width: 100%;height: 100%;z-index: 99;display: flex;align-items: center;justify-content: center;padding: 0 var(--outsideGutter);background-color: #000;}
 #mp_interface_loading.hide{opacity: 0;pointer-events: none;transition-duration: 1s;}
+.mp_interface_loading--bg{position: absolute;width: 100%;height: 100%;background-size: cover;background-position: center bottom;background-repeat: no-repeat;}
 .mp_interface_loading--logo{width: 100%;position: relative;max-width: 512px;}
 
 /* interface - welcome */

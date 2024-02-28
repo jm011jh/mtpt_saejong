@@ -25,8 +25,11 @@ const el_mp_interface_minimap_menu = document.getElementById('mp_interface_minim
 
 // custom elemnts for interface - loading
 const el_mp_interface_loading = document.getElementById('mp_interface_loading') as HTMLDivElement;
-    el_mp_interface_loading.style.backgroundImage = `url(./assets/img/loading.jpg)`;
-
+    
+const el_mp_interface_bg = document.createElement('div') as HTMLDivElement;
+    el_mp_interface_bg.classList.add('mp_interface_loading--bg');
+    el_mp_interface_bg.style.backgroundImage = `url(./assets/img/loading.jpg)`;
+    el_mp_interface_loading.appendChild(el_mp_interface_bg);
 const el_mp_interface_loading_img = document.createElement('img') as HTMLImageElement;
     el_mp_interface_loading_img.classList.add('mp_interface_loading--logo');
     el_mp_interface_loading_img.src = './assets/img/loading_logo.png';
